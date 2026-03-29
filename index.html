@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الاتحاد السعودي للكوراش</title>
+  <meta name="description" content="واجهة أولية سريعة لموقع الاتحاد السعودي للكوراش قابلة للرفع مباشرة على GitHub Pages" />
+  <style>
+    :root {
+      --bg: #0b1220;
+      --bg-soft: #121b2e;
+      --card: rgba(255,255,255,0.08);
+      --line: rgba(255,255,255,0.14);
+      --text: #f4f7fb;
+      --muted: #c8d2e0;
+      --primary: #18c37e;
+      --primary-dark: #0ea96a;
+      --gold: #d9b35b;
+      --danger: #f15b5b;
+      --shadow: 0 20px 40px rgba(0,0,0,0.25);
+      --radius: 22px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top right, rgba(24,195,126,0.18), transparent 22%),
+        radial-gradient(circle at top left, rgba(217,179,91,0.14), transparent 20%),
+        linear-gradient(180deg, #09101d 0%, #0d1526 100%);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      width: min(calc(100% - 32px), var(--max));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 12, 22, 0.72);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      min-height: 78px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: #07151a;
+      background: linear-gradient(135deg, var(--gold), #f1d083, var(--primary));
+      box-shadow: var(--shadow);
+      flex: 0 0 auto;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      line-height: 1.2;
+    }
+
+    .brand-text p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .menu {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .menu a {
+      padding: 10px 14px;
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 0.96rem;
+      transition: 0.2s ease;
+    }
+
+    .menu a:hover,
+    .menu a.active {
+      color: white;
+      background: rgba(255,255,255,0.08);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 22px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-primary {
+      color: #08111c;
+      background: linear-gradient(135deg, var(--primary), #5ce0a8);
+      box-shadow: 0 10px 30px rgba(24,195,126,0.25);
+    }
+
+    .btn-secondary {
+      color: white;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+
+    .hero {
+      padding: 48px 0 26px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .hero-card,
+    .panel,
+    .news-card,
+    .event-card,
+    .stat,
+    .footer-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+    }
+
+    .hero-card {
+      padding: 34px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      inset: auto auto -80px -80px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(24,195,126,0.35), transparent 65%);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(24,195,126,0.12);
+      border: 1px solid rgba(24,195,126,0.35);
+      color: #9df0cb;
+      font-size: 0.92rem;
+      margin-bottom: 18px;
+    }
+
+    .hero h2 {
+      margin: 0 0 14px;
+      font-size: clamp(2rem, 4vw, 3.8rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p.lead {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.06rem;
+      line-height: 1.9;
+      max-width: 62ch;
+    }
+
+    .hero-actions {
+      margin-top: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-points {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .mini-point {
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .mini-point strong {
+      display: block;
+      font-size: 1.04rem;
+      margin-bottom: 5px;
+    }
+
+    .mini-point span {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .hero-side {
+      display: grid;
+      gap: 16px;
+    }
+
+    .panel {
+      padding: 22px;
+    }
+
+    .panel h3,
+    .section-head h3 {
+      margin: 0 0 14px;
+      font-size: 1.25rem;
+    }
+
+    .event-list,
+    .news-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .event-card,
+    .news-card {
+      padding: 18px;
+    }
+
+    .event-meta,
+    .news-meta {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 8px;
+    }
+
+    .event-card h4,
+    .news-card h4 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+    }
+
+    .event-card p,
+    .news-card p,
+    .panel p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 0.96rem;
+    }
+
+    .section {
+      padding: 20px 0 8px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 60ch;
+      line-height: 1.8;
+    }
+
+    .stats-grid,
+    .features-grid,
+    .news-grid,
+    .footer-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .stats-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .stat {
+      padding: 24px;
+      text-align: center;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: clamp(1.7rem, 3vw, 2.5rem);
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 0.97rem;
+    }
+
+    .features-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .feature {
+      padding: 22px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .feature .icon {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 16px;
+      margin-bottom: 16px;
+      background: rgba(24,195,126,0.12);
+      border: 1px solid rgba(24,195,126,0.25);
+      font-size: 1.3rem;
+    }
+
+    .feature h4 {
+      margin: 0 0 8px;
+      font-size: 1.08rem;
+    }
+
+    .feature p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .news-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .cta {
+      margin-top: 28px;
+      padding: 28px;
+      background: linear-gradient(135deg, rgba(24,195,126,0.18), rgba(217,179,91,0.16));
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .cta h3 {
+      margin: 0 0 8px;
+      font-size: 1.45rem;
+    }
+
+    .cta p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    footer {
+      padding: 28px 0 44px;
+    }
+
+    .footer-grid {
+      grid-template-columns: 1.1fr 0.9fr 0.9fr;
+    }
+
+    .footer-card {
+      padding: 22px;
+    }
+
+    .footer-card h4 {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+    }
+
+    .footer-card p,
+    .footer-card li {
+      color: var(--muted);
+      line-height: 1.9;
+      font-size: 0.96rem;
+    }
+
+    .footer-card ul {
+      margin: 0;
+      padding: 0 18px 0 0;
+    }
+
+    .copyright {
+      text-align: center;
+      color: #9eabc0;
+      margin-top: 18px;
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 1050px) {
+      .hero-grid,
+      .stats-grid,
+      .features-grid,
+      .news-grid,
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav {
+        padding: 14px 0;
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .menu {
+        width: 100%;
+        justify-content: flex-start;
+      }
+
+      .hero-card,
+      .panel,
+      .feature,
+      .news-card,
+      .event-card,
+      .footer-card,
+      .stat,
+      .cta {
+        border-radius: 20px;
+      }
+
+      .hero-card {
+        padding: 24px;
+      }
+
+      .hero-points,
+      .stats-grid,
+      .features-grid,
+      .news-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-head {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .hero h2 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo">K</div>
+        <div class="brand-text">
+          <h1>الاتحاد السعودي للكوراش</h1>
+          <p>Saudi Kurash Federation</p>
+        </div>
+      </div>
+
+      <nav class="menu">
+        <a href="#home" class="active">الرئيسية</a>
+        <a href="#about">عن الاتحاد</a>
+        <a href="#events">البطولات</a>
+        <a href="#news">الأخبار</a>
+        <a href="#contact">التواصل</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-card">
+          <div class="badge">🥋 منصة أولية جاهزة للنشر السريع</div>
+          <h2>موقع حديث لرياضة الكوراش<br>جاهز للرفع على GitHub Pages</h2>
+          <p class="lead">
+            هذا تصميم سريع وأنيق ليكون واجهة مبدئية للاتحاد أو اللجنة أو البطولات الخاصة بالكوراش،
+            مع أقسام أساسية للأخبار، البطولات، الإحصائيات، والتسجيل، ويمكن تطويره لاحقًا إلى نظام كامل
+            لإدارة اللاعبين والمنافسات والنتائج.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#events">عرض البطولات</a>
+            <a class="btn btn-secondary" href="#contact">التسجيل والتواصل</a>
+          </div>
+
+          <div class="hero-points">
+            <div class="mini-point">
+              <strong>جاهز الآن</strong>
+              <span>ملف واحد فقط يمكن رفعه مباشرة</span>
+            </div>
+            <div class="mini-point">
+              <strong>تصميم احترافي</strong>
+              <span>ألوان وهوية مناسبة للكوراش</span>
+            </div>
+            <div class="mini-point">
+              <strong>قابل للتطوير</strong>
+              <span>يمكن تحويله لاحقًا لنظام بطولات متكامل</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-side">
+          <div class="panel">
+            <h3>أقرب البطولات</h3>
+            <div class="event-list">
+              <article class="event-card">
+                <div class="event-meta">15 مايو 2026 • الدمام</div>
+                <h4>بطولة المنطقة الشرقية للكوراش</h4>
+                <p>منافسات للفئات السنية المختلفة مع تسجيل مسبق للأندية واللاعبين.</p>
+              </article>
+              <article class="event-card">
+                <div class="event-meta">08 يونيو 2026 • الرياض</div>
+                <h4>معسكر تطوير الحكام والمدربين</h4>
+                <p>برنامج تأهيلي يركز على التحكيم، إدارة النزالات، والسلامة الرياضية.</p>
+              </article>
+              <article class="event-card">
+                <div class="event-meta">22 يوليو 2026 • جدة</div>
+                <h4>كأس السعودية للكوراش</h4>
+                <p>بطولة وطنية بمشاركة الأندية والمراكز التدريبية من مختلف المناطق.</p>
+              </article>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>رسالتنا</h3>
+            <p>
+              نشر رياضة الكوراش، دعم المواهب، تطوير البطولات المحلية، ورفع مستوى التمثيل السعودي
+              في المحافل الإقليمية والدولية من خلال بيئة تنظيمية ورياضية حديثة.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h3>عن الاتحاد</h3>
+            <p>واجهة تعريفية مختصرة يمكن استبدالها لاحقًا بالنص الرسمي والاعتماد المؤسسي والشعار الحقيقي.</p>
+          </div>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature">
+            <div class="icon">🏛️</div>
+            <h4>هوية مؤسسية واضحة</h4>
+            <p>قسم تعريفي للاتحاد، الرؤية، الرسالة، واللجان العاملة مع إمكانية إضافة الهيكل الإداري لاحقًا.</p>
+          </div>
+          <div class="feature">
+            <div class="icon">🥇</div>
+            <h4>إدارة البطولات</h4>
+            <p>عرض البطولات القادمة، تفاصيل الفئات، المدن المستضيفة، وآلية التسجيل والمواعيد المهمة.</p>
+          </div>
+          <div class="feature">
+            <div class="icon">📰</div>
+            <h4>أخبار وإنجازات</h4>
+            <p>مساحة للأخبار، المشاركات، نتائج المنافسات، الإنجازات، والأنشطة الإعلامية للكوراش.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h3>أرقام سريعة</h3>
+            <p>هذه الأرقام تجريبية فقط داخل التصميم ويمكن استبدالها بأرقامك الفعلية بسهولة.</p>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat">
+            <strong>24</strong>
+            <span>بطولة وأنشطة موسمية</span>
+          </div>
+          <div class="stat">
+            <strong>180+</strong>
+            <span>لاعب ولاعبة</span>
+          </div>
+          <div class="stat">
+            <strong>32</strong>
+            <span>حكمًا ومدربًا</span>
+          </div>
+          <div class="stat">
+            <strong>13</strong>
+            <span>منطقة مستهدفة للتوسع</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="events">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h3>البطولات والفعاليات</h3>
+            <p>قسم سريع يعرض أهم البطولات القادمة، ويمكن تحويله لاحقًا إلى صفحة أرشيف كامل أو جدول منافسات متقدم.</p>
+          </div>
+        </div>
+
+        <div class="news-grid">
+          <article class="news-card">
+            <div class="news-meta">بطولة محلية • فئة الشباب</div>
+            <h4>بطولة الناشئين للكوراش</h4>
+            <p>استقطاب المواهب الناشئة وتوسيع قاعدة المشاركة ضمن برنامج الاتحاد للمراحل السنية.</p>
+          </article>
+          <article class="news-card">
+            <div class="news-meta">برنامج تدريبي • المدربين</div>
+            <h4>دورة تطوير المدربين</h4>
+            <p>رفع كفاءة التدريب الفني والبدني ومواءمة الخطط التدريبية مع المنافسات المعتمدة.</p>
+          </article>
+          <article class="news-card">
+            <div class="news-meta">مشاركة خارجية • المنتخب</div>
+            <h4>الاستعداد للمشاركة الدولية</h4>
+            <p>تهيئة المنتخبات الوطنية عبر المعسكرات الداخلية والبرامج الفنية والجاهزية الذهنية.</p>
+          </article>
+        </div>
+
+        <div class="cta">
+          <div>
+            <h3>ابدأ بنشر النسخة الأولية الآن</h3>
+            <p>ارفع هذا الملف باسم <strong>index.html</strong> داخل مستودع GitHub وسيعمل مباشرة كصفحة هبوط أولية للمشروع.</p>
+          </div>
+          <a class="btn btn-primary" href="#contact">أضف بيانات التواصل</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="news">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h3>آخر الأخبار</h3>
+            <p>بطاقات أخبار جاهزة للتعديل السريع. استبدل النصوص الحالية بمنشوراتك أو أخبار الاتحاد.</p>
+          </div>
+        </div>
+
+        <div class="news-grid">
+          <article class="news-card">
+            <div class="news-meta">26 مارس 2026</div>
+            <h4>إطلاق الهوية الرقمية المبدئية للكوراش</h4>
+            <p>خطوة أولى لتجهيز حضور إلكتروني احترافي يدعم نشر الأخبار والبطولات وبرامج التسجيل.</p>
+          </article>
+          <article class="news-card">
+            <div class="news-meta">23 مارس 2026</div>
+            <h4>بدء التنسيق لبرنامج البطولات الموسمي</h4>
+            <p>العمل على تنظيم البطولات القادمة وربطها بالمراكز التدريبية والأنشطة التنافسية.</p>
+          </article>
+          <article class="news-card">
+            <div class="news-meta">18 مارس 2026</div>
+            <h4>خطة توسع للتعريف برياضة الكوراش</h4>
+            <p>مبادرات إعلامية ومجتمعية تهدف إلى زيادة الانتشار وتحفيز مشاركة الأندية واللاعبين.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="container footer-grid">
+      <div class="footer-card">
+        <h4>عن النسخة الحالية</h4>
+        <p>
+          هذه نسخة أولية سريعة مخصصة للنشر المؤقت على GitHub Pages. يمكن تحويلها لاحقًا إلى موقع متكامل
+          مع صفحات داخلية، نموذج تسجيل، نتائج بطولات، معرض صور، ولغتين عربي/إنجليزي.
+        </p>
+      </div>
+
+      <div class="footer-card">
+        <h4>روابط سريعة</h4>
+        <ul>
+          <li>الرئيسية</li>
+          <li>عن الاتحاد</li>
+          <li>البطولات</li>
+          <li>الأخبار</li>
+          <li>التواصل والتسجيل</li>
+        </ul>
+      </div>
+
+      <div class="footer-card">
+        <h4>بيانات التواصل</h4>
+        <p>البريد: info@kurash-sa.org</p>
+        <p>الهاتف: 0000 000 050</p>
+        <p>المدينة: المملكة العربية السعودية</p>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="copyright">© 2026 الاتحاد السعودي للكوراش - نسخة تجريبية أولية</div>
+    </div>
+  </footer>
+</body>
+</html>
