@@ -1,746 +1,1372 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>الاتحاد السعودي للكوراش</title>
-  <meta name="description" content="واجهة أولية سريعة لموقع الاتحاد السعودي للكوراش قابلة للرفع مباشرة على GitHub Pages" />
-  <style>
-    :root {
-      --bg: #0b1220;
-      --bg-soft: #121b2e;
-      --card: rgba(255,255,255,0.08);
-      --line: rgba(255,255,255,0.14);
-      --text: #f4f7fb;
-      --muted: #c8d2e0;
-      --primary: #18c37e;
-      --primary-dark: #0ea96a;
-      --gold: #d9b35b;
-      --danger: #f15b5b;
-      --shadow: 0 20px 40px rgba(0,0,0,0.25);
-      --radius: 22px;
-      --max: 1180px;
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
-      color: var(--text);
-      background:
-        radial-gradient(circle at top right, rgba(24,195,126,0.18), transparent 22%),
-        radial-gradient(circle at top left, rgba(217,179,91,0.14), transparent 20%),
-        linear-gradient(180deg, #09101d 0%, #0d1526 100%);
-    }
-
-    a { color: inherit; text-decoration: none; }
-    img { max-width: 100%; display: block; }
-
-    .container {
-      width: min(calc(100% - 32px), var(--max));
-      margin: 0 auto;
-    }
-
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      backdrop-filter: blur(14px);
-      background: rgba(7, 12, 22, 0.72);
-      border-bottom: 1px solid rgba(255,255,255,0.08);
-    }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      min-height: 78px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      min-width: 0;
-    }
-
-    .logo {
-      width: 52px;
-      height: 52px;
-      border-radius: 16px;
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      color: #07151a;
-      background: linear-gradient(135deg, var(--gold), #f1d083, var(--primary));
-      box-shadow: var(--shadow);
-      flex: 0 0 auto;
-    }
-
-    .brand-text h1 {
-      margin: 0;
-      font-size: 1.05rem;
-      line-height: 1.2;
-    }
-
-    .brand-text p {
-      margin: 4px 0 0;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .menu {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-    }
-
-    .menu a {
-      padding: 10px 14px;
-      border-radius: 999px;
-      color: var(--muted);
-      font-size: 0.96rem;
-      transition: 0.2s ease;
-    }
-
-    .menu a:hover,
-    .menu a.active {
-      color: white;
-      background: rgba(255,255,255,0.08);
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      border: none;
-      border-radius: 999px;
-      padding: 14px 22px;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
-    }
-
-    .btn:hover { transform: translateY(-2px); }
-
-    .btn-primary {
-      color: #08111c;
-      background: linear-gradient(135deg, var(--primary), #5ce0a8);
-      box-shadow: 0 10px 30px rgba(24,195,126,0.25);
-    }
-
-    .btn-secondary {
-      color: white;
-      background: transparent;
-      border: 1px solid rgba(255,255,255,0.18);
-    }
-
-    .hero {
-      padding: 48px 0 26px;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.12fr 0.88fr;
-      gap: 24px;
-      align-items: stretch;
-    }
-
-    .hero-card,
-    .panel,
-    .news-card,
-    .event-card,
-    .stat,
-    .footer-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      box-shadow: var(--shadow);
-      border-radius: var(--radius);
-    }
-
-    .hero-card {
-      padding: 34px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero-card::after {
-      content: "";
-      position: absolute;
-      inset: auto auto -80px -80px;
-      width: 220px;
-      height: 220px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(24,195,126,0.35), transparent 65%);
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 14px;
-      border-radius: 999px;
-      background: rgba(24,195,126,0.12);
-      border: 1px solid rgba(24,195,126,0.35);
-      color: #9df0cb;
-      font-size: 0.92rem;
-      margin-bottom: 18px;
-    }
-
-    .hero h2 {
-      margin: 0 0 14px;
-      font-size: clamp(2rem, 4vw, 3.8rem);
-      line-height: 1.08;
-      letter-spacing: -0.02em;
-    }
-
-    .hero p.lead {
-      margin: 0;
-      color: var(--muted);
-      font-size: 1.06rem;
-      line-height: 1.9;
-      max-width: 62ch;
-    }
-
-    .hero-actions {
-      margin-top: 26px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .hero-points {
-      margin-top: 28px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
-
-    .mini-point {
-      padding: 14px;
-      border-radius: 18px;
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.08);
-    }
-
-    .mini-point strong {
-      display: block;
-      font-size: 1.04rem;
-      margin-bottom: 5px;
-    }
-
-    .mini-point span {
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .hero-side {
-      display: grid;
-      gap: 16px;
-    }
-
-    .panel {
-      padding: 22px;
-    }
-
-    .panel h3,
-    .section-head h3 {
-      margin: 0 0 14px;
-      font-size: 1.25rem;
-    }
-
-    .event-list,
-    .news-list {
-      display: grid;
-      gap: 14px;
-    }
-
-    .event-card,
-    .news-card {
-      padding: 18px;
-    }
-
-    .event-meta,
-    .news-meta {
-      color: var(--muted);
-      font-size: 0.92rem;
-      margin-bottom: 8px;
-    }
-
-    .event-card h4,
-    .news-card h4 {
-      margin: 0 0 8px;
-      font-size: 1.05rem;
-    }
-
-    .event-card p,
-    .news-card p,
-    .panel p {
-      margin: 0;
-      color: var(--muted);
-      line-height: 1.8;
-      font-size: 0.96rem;
-    }
-
-    .section {
-      padding: 20px 0 8px;
-    }
-
-    .section-head {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 18px;
-    }
-
-    .section-head p {
-      margin: 0;
-      color: var(--muted);
-      max-width: 60ch;
-      line-height: 1.8;
-    }
-
-    .stats-grid,
-    .features-grid,
-    .news-grid,
-    .footer-grid {
-      display: grid;
-      gap: 16px;
-    }
-
-    .stats-grid {
-      grid-template-columns: repeat(4, 1fr);
-    }
-
-    .stat {
-      padding: 24px;
-      text-align: center;
-    }
-
-    .stat strong {
-      display: block;
-      font-size: clamp(1.7rem, 3vw, 2.5rem);
-      margin-bottom: 8px;
-      color: #ffffff;
-    }
-
-    .stat span {
-      color: var(--muted);
-      font-size: 0.97rem;
-    }
-
-    .features-grid {
-      grid-template-columns: repeat(3, 1fr);
-    }
-
-    .feature {
-      padding: 22px;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-    }
-
-    .feature .icon {
-      width: 48px;
-      height: 48px;
-      display: grid;
-      place-items: center;
-      border-radius: 16px;
-      margin-bottom: 16px;
-      background: rgba(24,195,126,0.12);
-      border: 1px solid rgba(24,195,126,0.25);
-      font-size: 1.3rem;
-    }
-
-    .feature h4 {
-      margin: 0 0 8px;
-      font-size: 1.08rem;
-    }
-
-    .feature p {
-      margin: 0;
-      color: var(--muted);
-      line-height: 1.8;
-    }
-
-    .news-grid {
-      grid-template-columns: repeat(3, 1fr);
-    }
-
-    .cta {
-      margin-top: 28px;
-      padding: 28px;
-      background: linear-gradient(135deg, rgba(24,195,126,0.18), rgba(217,179,91,0.16));
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 28px;
-      box-shadow: var(--shadow);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    .cta h3 {
-      margin: 0 0 8px;
-      font-size: 1.45rem;
-    }
-
-    .cta p {
-      margin: 0;
-      color: var(--muted);
-      line-height: 1.8;
-    }
-
-    footer {
-      padding: 28px 0 44px;
-    }
-
-    .footer-grid {
-      grid-template-columns: 1.1fr 0.9fr 0.9fr;
-    }
-
-    .footer-card {
-      padding: 22px;
-    }
-
-    .footer-card h4 {
-      margin: 0 0 12px;
-      font-size: 1.05rem;
-    }
-
-    .footer-card p,
-    .footer-card li {
-      color: var(--muted);
-      line-height: 1.9;
-      font-size: 0.96rem;
-    }
-
-    .footer-card ul {
-      margin: 0;
-      padding: 0 18px 0 0;
-    }
-
-    .copyright {
-      text-align: center;
-      color: #9eabc0;
-      margin-top: 18px;
-      font-size: 0.92rem;
-    }
-
-    @media (max-width: 1050px) {
-      .hero-grid,
-      .stats-grid,
-      .features-grid,
-      .news-grid,
-      .footer-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .hero-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 720px) {
-      .nav {
-        padding: 14px 0;
-        align-items: flex-start;
-        flex-direction: column;
-      }
-
-      .menu {
-        width: 100%;
-        justify-content: flex-start;
-      }
-
-      .hero-card,
-      .panel,
-      .feature,
-      .news-card,
-      .event-card,
-      .footer-card,
-      .stat,
-      .cta {
-        border-radius: 20px;
-      }
-
-      .hero-card {
-        padding: 24px;
-      }
-
-      .hero-points,
-      .stats-grid,
-      .features-grid,
-      .news-grid,
-      .footer-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .section-head {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-
-      .hero h2 {
-        font-size: 2rem;
-      }
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>اللجنة السعودية للكوراش</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">
+    <!-- fontawesome css link -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- bootstrap css link -->
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <!-- favicon -->
+    <link rel="shortcut icon" href="assets/images/logo-2.png" type="image/x-icon">
+    <!-- swipper css link -->
+    <link rel="stylesheet" href="assets/css/swiper.min.css">
+    <!-- lightcase css links -->
+    <link rel="stylesheet" href="assets/css/lightcase.css">
+    <!-- odometer css link -->
+    <link rel="stylesheet" href="assets/css/odometer.css">
+    <!-- line-awesome-icon css -->
+    <link rel="stylesheet" href="assets/css/icomoon.css">
+    <!-- line-awesome-icon css -->
+    <link rel="stylesheet" href="assets/css/line-awesome.min.css">
+    <!-- animate.css -->
+    <link rel="stylesheet" href="assets/css/animate.css">
+    <!-- aos.css -->
+    <link rel="stylesheet" href="assets/css/aos.css">
+    <!-- nice select css -->
+    <link rel="stylesheet" href="assets/css/nice-select.css">
+    <!-- flipclock css -->
+    <link rel="stylesheet" href="assets/css/flipclock.css">
+    <!-- main style css link -->
+    <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body>
-  <header class="topbar">
-    <div class="container nav">
-      <div class="brand">
-        <div class="logo">K</div>
-        <div class="brand-text">
-          <h1>الاتحاد السعودي للكوراش</h1>
-          <p>Saudi Kurash Federation</p>
-        </div>
-      </div>
+<body class="ar">
 
-      <nav class="menu">
-        <a href="#home" class="active">الرئيسية</a>
-        <a href="#about">عن الاتحاد</a>
-        <a href="#events">البطولات</a>
-        <a href="#news">الأخبار</a>
-        <a href="#contact">التواصل</a>
-      </nav>
+
+
+<!--~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    Start Preloader
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-->
+<!-- <div class="preloader">
+    <div class="loader">
+        <div class="loader-thumb">
+            <img src="assets/images/logo-2.png" alt="site-logo">
+        </div>
     </div>
-  </header>
+</div> -->
+<!--~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    End Preloader
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-->
 
-  <main>
-    <section class="hero" id="home">
-      <div class="container hero-grid">
-        <div class="hero-card">
-          <div class="badge">🥋 منصة أولية جاهزة للنشر السريع</div>
-          <h2>موقع حديث لرياضة الكوراش<br>جاهز للرفع على GitHub Pages</h2>
-          <p class="lead">
-            هذا تصميم سريع وأنيق ليكون واجهة مبدئية للاتحاد أو اللجنة أو البطولات الخاصة بالكوراش،
-            مع أقسام أساسية للأخبار، البطولات، الإحصائيات، والتسجيل، ويمكن تطويره لاحقًا إلى نظام كامل
-            لإدارة اللاعبين والمنافسات والنتائج.
-          </p>
 
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#events">عرض البطولات</a>
-            <a class="btn btn-secondary" href="#contact">التسجيل والتواصل</a>
-          </div>
-
-          <div class="hero-points">
-            <div class="mini-point">
-              <strong>جاهز الآن</strong>
-              <span>ملف واحد فقط يمكن رفعه مباشرة</span>
+<!--~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    Start Header
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-->
+<header class="header-section header-section-two" >
+    <div class="header">
+        <div class="header-bottom-area">
+            <div class="container-fluid">
+                <div class="header-menu-content">
+                    <nav class="navbar navbar-expand-xl p-0">
+                        <button class="navbar-toggler ml-auto" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+                        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="fas fa-bars"></span>
+                    </button>
+                    <a class="site-logo site-title d-block d-xl-none" href="index.html"><img src="assets/images/logo-2.png" alt="site-logo"></a>
+                    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                        <ul class="navbar-nav main-menu ml-auto mr-auto">
+                            <li><a class="site-logo site-title d-none d-xl-block" href="#0"><img src="assets/images/logo-2.png" alt="site-logo"></a></li>
+                            <li class="menu_has_children">
+                                <a href="#1">الرئيسية</a>
+                                <!-- <ul class="sub-menu">
+                                    <li><a href="index.html">HOME ONE</a></li>
+                                    <li><a href="index-two.html">HOME TWO</a></li>
+                                </ul> -->
+                            </li>
+                            <li><a href="#2">أهدافنا</a></li>
+                                <li class="menu_has_children">
+                                    <a href="#0">عن اللجنة </a>
+                                    <ul class="sub-menu">
+                                        <li><a href="#3">نبذة عن اللجنة</a></li>
+                                        <li><a href="#3">كلمة رئيس مجلس الإدارة</a></li>
+                                    </ul>
+                                </li>
+                                <li><a href="#4">البطولات</a></li>
+                                <li><a href="#5">الدورات</a></li>
+                                <li class="menu_has_children">
+                                    <a href="#6">شركائنا</a>
+                                    <ul class="sub-menu">
+                                        <li><a href="#6">اللاعبون</a></li>
+                                        <li><a href="#6">المدربون</a></li>
+                                        <li><a href="#6">الحكام</a></li>
+                                    </ul>
+                                </li>
+                                <li><a href="#7">الأخبار</a></li>
+                                <li><a href="#8">التسجيل</a></li>
+                                <li><a href="#9">الخدمات الألكترونية</a></li>
+                                <!-- <li class="menu_has_children">
+                                    <a href="#0">PAGES</a>
+                                    <ul class="sub-menu">
+                                        <li><a href="event.html">EVENTS</a></li>
+                                        <li><a href="event-details.html">EVENT DETAILS</a></li>
+                                        <li><a href="plan.html">PRICING PLAN</a></li>
+                                        <li><a href="faq.html">FAQ</a></li>
+                                        <li><a href="gallery.html">GALLERY</a></li>
+                                        <li><a href="apply.html">APPLY</a></li>
+                                        <li><a href="register.html">SIGN UP</a></li>
+                                        <li><a href="login.html">SIGN IN</a></li>
+                                        <li><a href="404.html">404 PAGE</a></li>
+                                    </ul>
+                                </li> -->
+                            </ul>
+                        </div>
+                    </nav>
+                </div>
             </div>
-            <div class="mini-point">
-              <strong>تصميم احترافي</strong>
-              <span>ألوان وهوية مناسبة للكوراش</span>
-            </div>
-            <div class="mini-point">
-              <strong>قابل للتطوير</strong>
-              <span>يمكن تحويله لاحقًا لنظام بطولات متكامل</span>
-            </div>
-          </div>
         </div>
-
-        <div class="hero-side">
-          <div class="panel">
-            <h3>أقرب البطولات</h3>
-            <div class="event-list">
-              <article class="event-card">
-                <div class="event-meta">15 مايو 2026 • الدمام</div>
-                <h4>بطولة المنطقة الشرقية للكوراش</h4>
-                <p>منافسات للفئات السنية المختلفة مع تسجيل مسبق للأندية واللاعبين.</p>
-              </article>
-              <article class="event-card">
-                <div class="event-meta">08 يونيو 2026 • الرياض</div>
-                <h4>معسكر تطوير الحكام والمدربين</h4>
-                <p>برنامج تأهيلي يركز على التحكيم، إدارة النزالات، والسلامة الرياضية.</p>
-              </article>
-              <article class="event-card">
-                <div class="event-meta">22 يوليو 2026 • جدة</div>
-                <h4>كأس السعودية للكوراش</h4>
-                <p>بطولة وطنية بمشاركة الأندية والمراكز التدريبية من مختلف المناطق.</p>
-              </article>
-            </div>
-          </div>
-
-          <div class="panel">
-            <h3>رسالتنا</h3>
-            <p>
-              نشر رياضة الكوراش، دعم المواهب، تطوير البطولات المحلية، ورفع مستوى التمثيل السعودي
-              في المحافل الإقليمية والدولية من خلال بيئة تنظيمية ورياضية حديثة.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="about">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h3>عن الاتحاد</h3>
-            <p>واجهة تعريفية مختصرة يمكن استبدالها لاحقًا بالنص الرسمي والاعتماد المؤسسي والشعار الحقيقي.</p>
-          </div>
-        </div>
-
-        <div class="features-grid">
-          <div class="feature">
-            <div class="icon">🏛️</div>
-            <h4>هوية مؤسسية واضحة</h4>
-            <p>قسم تعريفي للاتحاد، الرؤية، الرسالة، واللجان العاملة مع إمكانية إضافة الهيكل الإداري لاحقًا.</p>
-          </div>
-          <div class="feature">
-            <div class="icon">🥇</div>
-            <h4>إدارة البطولات</h4>
-            <p>عرض البطولات القادمة، تفاصيل الفئات، المدن المستضيفة، وآلية التسجيل والمواعيد المهمة.</p>
-          </div>
-          <div class="feature">
-            <div class="icon">📰</div>
-            <h4>أخبار وإنجازات</h4>
-            <p>مساحة للأخبار، المشاركات، نتائج المنافسات، الإنجازات، والأنشطة الإعلامية للكوراش.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h3>أرقام سريعة</h3>
-            <p>هذه الأرقام تجريبية فقط داخل التصميم ويمكن استبدالها بأرقامك الفعلية بسهولة.</p>
-          </div>
-        </div>
-
-        <div class="stats-grid">
-          <div class="stat">
-            <strong>24</strong>
-            <span>بطولة وأنشطة موسمية</span>
-          </div>
-          <div class="stat">
-            <strong>180+</strong>
-            <span>لاعب ولاعبة</span>
-          </div>
-          <div class="stat">
-            <strong>32</strong>
-            <span>حكمًا ومدربًا</span>
-          </div>
-          <div class="stat">
-            <strong>13</strong>
-            <span>منطقة مستهدفة للتوسع</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="events">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h3>البطولات والفعاليات</h3>
-            <p>قسم سريع يعرض أهم البطولات القادمة، ويمكن تحويله لاحقًا إلى صفحة أرشيف كامل أو جدول منافسات متقدم.</p>
-          </div>
-        </div>
-
-        <div class="news-grid">
-          <article class="news-card">
-            <div class="news-meta">بطولة محلية • فئة الشباب</div>
-            <h4>بطولة الناشئين للكوراش</h4>
-            <p>استقطاب المواهب الناشئة وتوسيع قاعدة المشاركة ضمن برنامج الاتحاد للمراحل السنية.</p>
-          </article>
-          <article class="news-card">
-            <div class="news-meta">برنامج تدريبي • المدربين</div>
-            <h4>دورة تطوير المدربين</h4>
-            <p>رفع كفاءة التدريب الفني والبدني ومواءمة الخطط التدريبية مع المنافسات المعتمدة.</p>
-          </article>
-          <article class="news-card">
-            <div class="news-meta">مشاركة خارجية • المنتخب</div>
-            <h4>الاستعداد للمشاركة الدولية</h4>
-            <p>تهيئة المنتخبات الوطنية عبر المعسكرات الداخلية والبرامج الفنية والجاهزية الذهنية.</p>
-          </article>
-        </div>
-
-        <div class="cta">
-          <div>
-            <h3>ابدأ بنشر النسخة الأولية الآن</h3>
-            <p>ارفع هذا الملف باسم <strong>index.html</strong> داخل مستودع GitHub وسيعمل مباشرة كصفحة هبوط أولية للمشروع.</p>
-          </div>
-          <a class="btn btn-primary" href="#contact">أضف بيانات التواصل</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="news">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h3>آخر الأخبار</h3>
-            <p>بطاقات أخبار جاهزة للتعديل السريع. استبدل النصوص الحالية بمنشوراتك أو أخبار الاتحاد.</p>
-          </div>
-        </div>
-
-        <div class="news-grid">
-          <article class="news-card">
-            <div class="news-meta">26 مارس 2026</div>
-            <h4>إطلاق الهوية الرقمية المبدئية للكوراش</h4>
-            <p>خطوة أولى لتجهيز حضور إلكتروني احترافي يدعم نشر الأخبار والبطولات وبرامج التسجيل.</p>
-          </article>
-          <article class="news-card">
-            <div class="news-meta">23 مارس 2026</div>
-            <h4>بدء التنسيق لبرنامج البطولات الموسمي</h4>
-            <p>العمل على تنظيم البطولات القادمة وربطها بالمراكز التدريبية والأنشطة التنافسية.</p>
-          </article>
-          <article class="news-card">
-            <div class="news-meta">18 مارس 2026</div>
-            <h4>خطة توسع للتعريف برياضة الكوراش</h4>
-            <p>مبادرات إعلامية ومجتمعية تهدف إلى زيادة الانتشار وتحفيز مشاركة الأندية واللاعبين.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer id="contact">
-    <div class="container footer-grid">
-      <div class="footer-card">
-        <h4>عن النسخة الحالية</h4>
-        <p>
-          هذه نسخة أولية سريعة مخصصة للنشر المؤقت على GitHub Pages. يمكن تحويلها لاحقًا إلى موقع متكامل
-          مع صفحات داخلية، نموذج تسجيل، نتائج بطولات، معرض صور، ولغتين عربي/إنجليزي.
-        </p>
-      </div>
-
-      <div class="footer-card">
-        <h4>روابط سريعة</h4>
-        <ul>
-          <li>الرئيسية</li>
-          <li>عن الاتحاد</li>
-          <li>البطولات</li>
-          <li>الأخبار</li>
-          <li>التواصل والتسجيل</li>
-        </ul>
-      </div>
-
-      <div class="footer-card">
-        <h4>بيانات التواصل</h4>
-        <p>البريد: info@kurash-sa.org</p>
-        <p>الهاتف: 0000 000 050</p>
-        <p>المدينة: المملكة العربية السعودية</p>
-      </div>
     </div>
+</header>
+<!--~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    End Header
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-->
 
+
+<!--~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    Start Banner
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-->
+<section class="banner" id="1">
+    <div class="slider-prev">
+        <i class="fas fa-chevron-left"></i>
+    </div>
+    <div class="slider-next">
+        <i class="fas fa-chevron-right"></i>
+    </div>
+    <div class="banner-slider">
+        <div class="swiper-wrapper">
+            <div class="swiper-slide">
+                <div class="banner-section banner-section-two">
+                    <div class="banner-bg bg-overlay-black bg_img" data-background="assets/images/bg/bg-10.jpeg"></div>
+                    <div class="container-fluid">
+                        <div class="row justify-content-center align-items-end mb-30-none">
+                            <div class="col-xl-12 col-lg-12 text-center mb-30">
+                                <div class="banner-content" data-aos="fade-up" data-aos-duration="1800">
+                                    <span class="sub-title">وفر لأطفالك أفضل فرصة لقضاء وقت ممتع في</span>
+                                    <!-- <h1 class="title">معسكر الأبطال الصيفي </h1> -->
+                                    <h3 class="inner-title">نقدم من خلالة أنشطة رياصية وصيفية لتطوير اللياقة البدنية</h3>
+                                    <p>اللجنة السعودية للكوراش</p>
+                                    <!-- <div class="banner-btn">
+                                        <a href="apply.html" class="btn--base" dir="ltr">تقديم طلب <i class="fas fa-arrow-right ml-2"></i></a>
+                                        <a href="training.html" class="btn--base active" dir="ltr">حصص التدريب<i class="fas fa-arrow-right ml-2"></i></a>
+                                    </div> -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+<!--             <div class="swiper-slide">
+                <div class="banner-section banner-section-two">
+                    <div class="banner-bg bg-overlay-black bg_img" data-background="assets/images/bg/bg-10.jpeg"></div>
+                    <div class="container-fluid">
+                        <div class="row justify-content-center align-items-end mb-30-none">
+                            <div class="col-xl-12 col-lg-12 text-center mb-30">
+                                <div class="banner-content" data-aos="fade-up" data-aos-duration="1800">
+                                    <span class="sub-title">وفر لأطفالك أفضل فرصة لقضاء وقت ممتع في</span>
+                                    <h1 class="title">معسكر الأبطال الصيفي </h1>
+                                    <h3 class="inner-title">نقدم من خلالة أنشطة رياصية وصيفية لتطوير اللياقة البدنية</h3>
+                                    <p>اللجنة السعودية للكوراش</p>
+                                    <div class="banner-btn">
+                                        <a href="apply.html" class="btn--base" dir="ltr">تقديم طلب<i class="fas fa-arrow-right ml-2"></i></a>
+                                        <a href="training.html" class="btn--base active" dir="ltr">حصص التدريب <i class="fas fa-arrow-right ml-2"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div> -->
+        </div>
+    </div>
+</section>
+<!--~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    End Banner
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-->
+
+
+<!--~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    Start Scroll-To-Top
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-->
+<a href="#" class="scrollToTop">
+    <img src="assets/images/element/top.png" alt="element">
+    <div class="scrollToTop-icon">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+</a>
+<!--~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    End Scroll-To-Top
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-->
+
+
+<!--~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    Start Service
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-->
+<section class="service-section ptb-120">
     <div class="container">
-      <div class="copyright">© 2026 الاتحاد السعودي للكوراش - نسخة تجريبية أولية</div>
+        <div class="service-area">
+            <div class="service-element">
+                <img src="assets/images/element/element-24.png" alt="element">
+            </div>
+            <div class="row justify-content-center mb-10-none">
+                <div class="col-xl-12">
+                    <div class="service-slider">
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide">
+                                <div class="service-item">
+                                    <div class="service-thumb">
+                                        <img src="assets/images/service/service-1.jpg" alt="service">
+                                        <div class="service-overlay">
+                                            <div class="service-overlay-content">
+                                                <!-- <h3 class="title"><a href="training-details.html">رياضة الملاكمة </a></h3> -->
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="swiper-slide">
+                                <div class="service-item">
+                                    <div class="service-thumb">
+                                        <img src="assets/images/service/service-2.jpg" alt="service">
+                                        <div class="service-overlay">
+                                            <div class="service-overlay-content">
+                                                <!-- <h3 class="title"><a href="training-details.html">رياضة الجيجستو</a></h3> -->
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="swiper-slide">
+                                <div class="service-item">
+                                    <div class="service-thumb">
+                                        <img src="assets/images/service/service-3.jpg" alt="service">
+                                        <div class="service-overlay">
+                                            <div class="service-overlay-content">
+                                                <!-- <h3 class="title"><a href="training-details.html">الملاكمة التايلاندية</a></h3> -->
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-pagination"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
-  </footer>
+</section>
+<!--~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    End Service
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-->
+
+
+<!--~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    Start About
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-->
+<section id="2" class="about-section about-section-two bg_img py-5" data-background="assets/images/bg/bg-6.png">
+    <div class="container py-5">
+        <div class="row justify-content-center align-items-center mb-30-none">
+            <div class="col-xl-6 col-lg-6 mb-30">
+                <div class="about-thumb m-auto" data-aos="fade-up" data-aos-duration="1200">
+                    <img src="assets/images/element/element-15.jpeg" alt="element">
+                    <div class="about-thumb-inner">
+                        <img src="assets/images/element/element-21.jpeg" alt="element">
+                        <div class="about-thumb-video">
+                            <div class="video-main">
+                                <div class="promo-video">
+                                    <div class="waves-block">
+                                        <div class="waves wave-1"></div>
+                                        <div class="waves wave-2"></div>
+                                        <div class="waves wave-3"></div>
+                                    </div>
+                                </div>
+                                <a class="video-icon" data-rel="lightcase:myCollection" href="https://www.youtube.com/embed/YDErI8Lphho">
+                                    <i class="fas fa-play"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-6 col-lg-6 mb-30">
+                <div class="about-content-area" data-aos="fade-left" data-aos-duration="1200">
+                    <div class="section-header white">
+                        <h2 class="section-title">اللجنة السعودية <span>للكوراش</span> </h2>تعد هذه الرياضة من أقدم أساليب المصارعة الشعبية. وجرت أول مسابقة كوراش دولية عام 1992.حيث تم تنظيم أكثر من 300  بطولة دولية حول العالم.</p>
+                    </div>
+                    <div class="about-item-area">
+                        <div class="about-item mb-30">
+                            <div class="about-icon">
+                                <img src="assets/images/icon/icon-1.png" alt="icon">
+                            </div>
+                            <div class="about-content">
+                                <h3 class="title">رؤيتنا</h3>
+                                <p>نحن نتطلع إلى بناء مجتمع حيوي ورياضي يساهم في تعزيز هويتنا الوطنية في المحافل القارية والدولية </p>
+                            </div>
+                        </div>
+                        <div class="about-item mb-30">
+                            <div class="about-icon">
+                                <img src="assets/images/icon/icon-2.png" alt="icon">
+                            </div>
+                            <div class="about-content">
+                                <h3 class="title">أهدافنا</h3>
+                                <p>أن نصل إلى أكثر من 5000 ممارس وحكم ومدرب في اللممكلة العربية السعودية  وإقامة معسكرات تدرييبة للمنتخبات الوطنية وتوفير ملاعب لتنظيم البطولات المحلية </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="about-btn">
+                        <a href="about.html" class="btn--base" dir="ltr">قراءة المزيد <i class="fas fa-arrow-right ml-2"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!--~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    End About
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-->
+
+<!--~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    Start Event
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-->
+<section id="3" class="event-section ptb-120">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-xl-8 col-lg-12 text-center">
+                <div class="section-header" data-aos="fade-up" data-aos-duration="1200">
+                    <h2 class="section-title">نبذة عن لجنة <span>الكوراش</span></h2>
+                    <p>تأسست اللجنة السعودية للكوراش عام 2017 وقامت بتنظيم العديد من النشاطات والفعاليات المحلية</p>
+                </div>
+            </div>
+        </div>
+        <div class="row justify-content-center mb-30-none">
+            <div class="col-xl-6 col-lg-8 mb-30 order-1">
+                <div class="event-thumb" data-aos="fade-right" data-aos-duration="1200">
+                    <img src="assets/images/bg/bg-9.jpeg" alt="bg">
+                </div>
+            </div>
+            <div class="col-xl-8 col-lg-12 mb-30">
+                <h3>نبذة تاريخية</h3>
+                <p>تعتبر اللجنة السعودية للكوراش لجنة رياضية خاصة مستقلة يرئسها مجلس إدارة يتكون من حكام  ومدربين تأسست عام 2017 وفقا للأنظمة السعودية للرياضة بعد إعتماد سمو رئيس اللجنة الأولمبية والبارالمية السعودية لتأسيسها وتخضع لأنظمة الأمان تحت إدارة اللجنة الأولمبية والبارالمية السعودية</p>
+                <p>اللجنة عضو في الأتحاد العربي للكوراش وعضو في الإتحاد الأسيوي وعضو في الإتحاد الدولي </p>
+                <p>المقر الرئيسي للجنة في مدينة الرياض </p>
+                <p>علم اللجنة هو علم المملكة العربية السعودية </p>
+                <p>شعار اللجنة عبارة عن دائرة يتوسطها سيفين ونخلة وحزام زي لاعب الكوراش</p>
+                </div>
+                <div class="col-8 col-xl-8 order-2">
+                <h3>كلمة رئيس مجلس الإدارة</h3>
+                <p>منذ تأسيس اللجنة السعودية للكوراش التزمنا بقيمنا الجوهرية التي تقوم على النزاهة والعطاء الممتد والمسؤولية الإجتماعية وندرك تماما بأن النجاح لا يأتي إلا بنتاج العمل الجاد والتفاني المستمر لتحقيق أهدافنا الطموحة </p>
+                <p>إلى جميع المنتمين لرياضة الكوراش أنتم الجزء الأهم والرئيسي في رحلة النجاح والوصول إلى العالم وجعل هذه الرياضة أساس وأسلوب حياة </p>
+                <p>نعمل سويا لتعزيز قدرتنا وتوسيع آفاقنا لنكون في الطليعة دائما </p>
+                <b>خالد بن متلع المهري</b>
+
+
+            </div>
+        </div>
+    </div>
+</section>
+<!--~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    End Event
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-->
+
+<!--~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    Start Call-to-action
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-->
+<!-- <section class="call-to-action-section ptb-120 bg-overlay-black bg_img" data-background="assets/images/bg/bg-8.png">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-xl-7 col-lg-8 text-center">
+                <div class="call-to-action-content" data-aos="fade-up" data-aos-duration="1200">
+                    <h2 class="title">JOIN THE CLUB</h2>
+                    <h2 class="sub-title">#BE COME STRONGER</h2>
+                    <p>Fight School has specialized in martial arts since 1986 and has one of the most innovative programs in the nation.</p>
+                    <div class="call-to-action-btn">
+                        <a href="contact.html" class="btn--base">Join Now <i class="fas fa-arrow-right ml-2"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section> -->
+<!--~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    End Call-to-action
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-->
+
+
+<!--~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    Start Training
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-->
+<!-- <section class="training-section training-section-two ptb-120">
+    <div class="training-element-one" data-aos="fade-right" data-aos-duration="1200">
+        <img src="assets/images/element/element-17.png" alt="element">
+    </div>
+    <div class="training-element-two" data-aos="fade-left" data-aos-duration="1200">
+        <img src="assets/images/element/element-18.png" alt="element">
+    </div>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-xl-7 col-lg-8 text-center">
+                <div class="section-header" data-aos="fade-up" data-aos-duration="1200">
+                    <h2 class="section-title">WE OFFER <span>KARATE</span> TRAINING</h2>
+                    <p>Fight School has specialized in martial arts since 1986 and has one of the most innovative programs in the nation.</p>
+                </div>
+            </div>
+        </div>
+        <div class="row justify-content-center mb-30-none" data-aos="fade-up" data-aos-duration="1200">
+            <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6 col-xxs-6 mb-30">
+                <div class="training-item text-center" data-aos="zoom-in" data-aos-duration="1200">
+                    <div class="training-icon">
+                        <img src="assets/images/icon/icon-14.png" alt="icon">
+                    </div>
+                    <div class="training-content">
+                        <h4 class="title"><a href="training-details.html">KARATE</a></h4>
+                    </div>
+                    <div class="training-overlay bg-overlay-base bg_img" data-background="assets/images/training/training-2.png">
+                        <div class="training-overlay-content">
+                            <div class="training-overlay-icon">
+                                <a href="training-details.html"><i class="fas fa-arrow-right"></i></a>
+                            </div>
+                            <h4 class="title"><a href="training-details.html">KARATE</a></h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6 col-xxs-6 mb-30">
+                <div class="training-item text-center" data-aos="zoom-in" data-aos-duration="1200">
+                    <div class="training-icon">
+                        <img src="assets/images/icon/icon-15.png" alt="icon">
+                    </div>
+                    <div class="training-content">
+                        <h4 class="title"><a href="training-details.html">JUDO</a></h4>
+                    </div>
+                    <div class="training-overlay bg-overlay-base bg_img" data-background="assets/images/training/training-2.png">
+                        <div class="training-overlay-content">
+                            <div class="training-overlay-icon">
+                                <a href="training-details.html"><i class="fas fa-arrow-right"></i></a>
+                            </div>
+                            <h4 class="title"><a href="training-details.html">JUDO</a></h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6 col-xxs-6 mb-30">
+                <div class="training-item text-center" data-aos="zoom-in" data-aos-duration="1200">
+                    <div class="training-icon">
+                        <img src="assets/images/icon/icon-16.png" alt="icon">
+                    </div>
+                    <div class="training-content">
+                        <h4 class="title"><a href="training-details.html">TAEKWONDO</a></h4>
+                    </div>
+                    <div class="training-overlay bg-overlay-base bg_img" data-background="assets/images/training/training-2.png">
+                        <div class="training-overlay-content">
+                            <div class="training-overlay-icon">
+                                <a href="training-details.html"><i class="fas fa-arrow-right"></i></a>
+                            </div>
+                            <h4 class="title"><a href="training-details.html">TAEKWONDO</a></h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6 col-xxs-6 mb-30">
+                <div class="training-item text-center" data-aos="zoom-in" data-aos-duration="1200">
+                    <div class="training-icon">
+                        <img src="assets/images/icon/icon-17.png" alt="icon">
+                    </div>
+                    <div class="training-content">
+                        <h4 class="title"><a href="training-details.html">KICK BOXING</a></h4>
+                    </div>
+                    <div class="training-overlay bg-overlay-base bg_img" data-background="assets/images/training/training-2.png">
+                        <div class="training-overlay-content">
+                            <div class="training-overlay-icon">
+                                <a href="training-details.html"><i class="fas fa-arrow-right"></i></a>
+                            </div>
+                            <h4 class="title"><a href="training-details.html">KICK BOXING</a></h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6 col-xxs-6 mb-30">
+                <div class="training-item text-center" data-aos="zoom-in" data-aos-duration="1200">
+                    <div class="training-icon">
+                        <img src="assets/images/icon/icon-18.png" alt="icon">
+                    </div>
+                    <div class="training-content">
+                        <h4 class="title"><a href="training-details.html">MIXED MERTIAL ARTS</a></h4>
+                    </div>
+                    <div class="training-overlay bg-overlay-base bg_img" data-background="assets/images/training/training-2.png">
+                        <div class="training-overlay-content">
+                            <div class="training-overlay-icon">
+                                <a href="training-details.html"><i class="fas fa-arrow-right"></i></a>
+                            </div>
+                            <h4 class="title"><a href="training-details.html">MIXED MERTIAL ARTS</a></h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6 col-xxs-6 mb-30">
+                <div class="training-item text-center" data-aos="zoom-in" data-aos-duration="1200">
+                    <div class="training-icon">
+                        <img src="assets/images/icon/icon-19.png" alt="icon">
+                    </div>
+                    <div class="training-content">
+                        <h4 class="title"><a href="training-details.html">WRESTLLING</a></h4>
+                    </div>
+                    <div class="training-overlay bg-overlay-base bg_img" data-background="assets/images/training/training-2.png">
+                        <div class="training-overlay-content">
+                            <div class="training-overlay-icon">
+                                <a href="training-details.html"><i class="fas fa-arrow-right"></i></a>
+                            </div>
+                            <h4 class="title"><a href="training-details.html">WRESTLLING</a></h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6 col-xxs-6 mb-30">
+                <div class="training-item text-center" data-aos="zoom-in" data-aos-duration="1200">
+                    <div class="training-icon">
+                        <img src="assets/images/icon/icon-20.png" alt="icon">
+                    </div>
+                    <div class="training-content">
+                        <h4 class="title"><a href="training-details.html">TAICHI</a></h4>
+                    </div>
+                    <div class="training-overlay bg-overlay-base bg_img" data-background="assets/images/training/training-2.png">
+                        <div class="training-overlay-content">
+                            <div class="training-overlay-icon">
+                                <a href="training-details.html"><i class="fas fa-arrow-right"></i></a>
+                            </div>
+                            <h4 class="title"><a href="training-details.html">TAICHI</a></h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6 col-xxs-6 mb-30">
+                <div class="training-item text-center" data-aos="zoom-in" data-aos-duration="1200">
+                    <div class="training-icon">
+                        <img src="assets/images/icon/icon-21.png" alt="icon">
+                    </div>
+                    <div class="training-content">
+                        <h4 class="title"><a href="training-details.html">KUBODO</a></h4>
+                    </div>
+                    <div class="training-overlay bg-overlay-base bg_img" data-background="assets/images/training/training-2.png">
+                        <div class="training-overlay-content">
+                            <div class="training-overlay-icon">
+                                <a href="training-details.html"><i class="fas fa-arrow-right"></i></a>
+                            </div>
+                            <h4 class="title"><a href="training-details.html">KUBODO</a></h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section> -->
+<!--~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    End Training
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-->
+
+
+<!--~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    Start Trainer
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-->
+<section class="trainer-section trainer-section-two ptb-120 section--bg" id="4">
+    <div class="trainer-element-one">
+        <img src="assets/images/element/element-19.png" alt="element">
+    </div>
+    <div class="trainer-element-two">
+        <img src="assets/images/element/element-20.png" alt="element">
+    </div>
+    <div class="container">
+        <div class="row">
+            <div class="col-xl-12">
+                <div class="section-header-wrapper text-center text-lg-right">
+                    <div class="section-header white" data-aos="fade-right" data-aos-duration="1200">
+                        <h2 class="section-title">أهم <span> البطولات</span>المحلية </h2>
+                        <p>أقامت اللجنة السعودية للكوراش العديد من البطولات المحلية في السنوات السابقة</p>
+                    </div>
+                    <div class="all-btn text-center" data-aos="fade-left" data-aos-duration="1200">
+                        <a href="master.html" class="custom-btn">عرض المزيد</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row justify-content-center mb-30" data-aos="fade-up" data-aos-duration="1200">
+            <div class="col-xl-12">
+                <div class="trainer-slider">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                            <div class="trainer-item">
+                                <div class="trainer-thumb">
+                                    <img src="assets/images/trainer/b2.jpeg" alt="trainer">
+    
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="trainer-item">
+                                <div class="trainer-thumb">
+                                    <img src="assets/images/trainer/b1.jpeg" alt="trainer">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="trainer-item">
+                                <div class="trainer-thumb">
+                                    <img src="assets/images/trainer/b6.jpeg" alt="trainer">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="trainer-item">
+                                <div class="trainer-thumb">
+                                    <img src="assets/images/trainer/b3.jpeg" alt="trainer">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="trainer-item">
+                                <div class="trainer-thumb">
+                                    <img src="assets/images/trainer/b7.jpg" alt="trainer">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="custom-pagination"></div>
+                    <div class="slider-nav-area">
+                        <div class="slider-prev">
+                            <i class="fas fa-chevron-left"></i>
+                        </div>
+                        <div class="slider-next">
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!--~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    End Trainer
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-->
+
+
+<!--~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    Start Feature
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-->
+<section class="feature-section feature-section-two ptb-120" id="5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-xl-6 col-lg-8 text-center">
+                <div class="section-header" data-aos="fade-up" data-aos-duration="1200">
+                    <h2 class="section-title">الدورت التدريبية <span>للكوراش</span></h2>
+                    <p>نحن نقدم العديد من الدورات التدربيبة والأنشطة والفعاليات الواسعة </p>
+                </div>
+            </div>
+        </div>
+        <div class="row justify-content-center align-items-end mb-30-none">
+            <div class="col-xl-3 col-lg-12 col-md-12 col-sm-12">
+                <div class="row">
+                    <div class="col-xl-12 col-lg-6 col-md-6">
+                        <div class="feature-item mb-30" data-aos="zoom-in" data-aos-duration="1200">
+                            <div class="feature-icon-area">
+                                <div class="feature-icon">
+                                    <img src="assets/images/icon/icon-10.png" alt="icon">
+                                </div>
+                            </div>
+                            <div class="feature-content">
+                                <!--
+                                <h4 class="title">رياضة الملاكمة </h4>
+                                -->
+                                <p>تعد  من أهم الفنون  القتالية  لتحسين قوة العضلات واللياقة البدنية وتساعد على تعلم بعض التكتيكات القتالية المهمة </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-12 col-lg-6 col-md-6">
+                        <div class="feature-item mb-30" data-aos="zoom-in" data-aos-duration="1200">
+                            <div class="feature-icon-area">
+                                <div class="feature-icon">
+                                    <img src="assets/images/icon/icon-11.png" alt="icon">
+                                </div>
+                            </div>
+                            <div class="feature-content">
+                                <!-- <h4 class="title">رياضة الجوجيستو</h4> -->
+                                <p>هي مجموعة من أنماط الفنون القتالية اليابانية وهي من أشهر رياضات الدفاع عن النفس</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 mb-30">
+                <div class="feature-thumb-area bg-img" style="background-image: url(assets/images/4.jpg);">
+                    <div class="feature-thumb">
+                        <img src="assets/images/element/element-16.jpg" alt="element">
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-lg-12 col-md-12 col-sm-12">
+                <div class="row">
+                    <div class="col-xl-12 col-lg-6 col-md-6">
+                        <div class="feature-item mb-30" data-aos="zoom-in" data-aos-duration="1200">
+                            <div class="feature-icon-area">
+                                <div class="feature-icon">
+                                    <img src="assets/images/icon/icon-12.png" alt="icon">
+                                </div>
+                            </div>
+                            <div class="feature-content">
+                                <!-- <h4 class="title">رياضة الملاكمة التايلاندية </h4> -->
+                                <p>تعد طريقة مثالية لرفع التركيز وتقوية العضلات وتحسين المرونة والحصول على لياقة عالية </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-12 col-lg-6 col-md-6">
+                        <div class="feature-item mb-30" data-aos="zoom-in" data-aos-duration="1200">
+                            <div class="feature-icon-area">
+                                <div class="feature-icon">
+                                    <img src="assets/images/icon/icon-13.png" alt="icon">
+                                </div>
+                            </div>
+                            <div class="feature-content">
+                                <!-- <h4 class="title">حصص ترفيهية متنوعة </h4> -->
+                                <p>نوفر لك العديد من الحصص الترفيهية والتحديات الودية وأنشطة  متنوعة لجعل التدريب اكثر متعة </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!--~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    End Feature
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-->
+
+
+<!--~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    Start Client
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-->
+<section id="6" class="client-section client-section-two ptb-120 bg-overlay-black bg_img" data-background="assets/images/bg/bg-7.png">
+    <div class="container">
+        <div class="row">
+            <div class="col-xl-12">
+                <div class="section-header-wrapper">
+                    <div class="section-header white" data-aos="fade-right" data-aos-duration="1200">
+                        <h2 class="section-title">أعضاء لجنة <span>الكوراش</span></h2>
+                        <p>يدعم اللجنة السعودية للكوراش مجموعة متميزة من المدربين والحكام مع عدد كبير من الأعضاء المميزين</p>
+                    </div>
+                    <div class="slider-nav-area padding-80" data-aos="fade-left" data-aos-duration="1200" dir="ltr">
+                        <div class="slider-prev">
+                            <i class="fas fa-chevron-left"></i>
+                        </div>
+                        <div class="slider-next">
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="client-area">
+            <div class="row justify-content-center align-items-end mb-30-none">
+                <div class="col-xl-8 col-lg-8 col-md-6 mb-30">
+                    <div class="client-slider" data-aos="fade-right" data-aos-duration="1200">
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide">
+                                <div class="client-item">
+                                    <div class="client-header">
+                                        <div class="client-quote">
+                                            <img src="assets/images/client/quote.png" alt="client">
+                                        </div>
+                                        <div class="client-thumb">
+                                            <img src="assets/images/trainer/trainer-5.png" alt="client">
+                                        </div>
+                                    </div>
+                                    <div class="client-content">
+                                        <p>لقد بدأت العمل لدي اللجنة السعودية للكوراش وأن سعيد جدا بالعمل مهم أتمنى أن  نساهم في نهضة الرياية المحلية ز</p>
+                                    </div>
+                                    <div class="client-footer">
+                                        <div class="client-footer-left">
+                                            <h4 class="title"><a href="#0">الكابتن مراد</a></h4>
+                                            <span class="sub-title">مدرب مصارعة</span>
+                                        </div>
+                                        <div class="client-footer-right">
+                                            <span class="ratings">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star active"></i>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="swiper-slide">
+                                <div class="client-item">
+                                    <div class="client-header">
+                                        <div class="client-quote">
+                                            <img src="assets/images/client/quote.png" alt="client">
+                                        </div>
+                                        <div class="client-thumb">
+                                            <img src="assets/images/trainer/trainer-5.png" alt="client">
+                                        </div>
+                                    </div>
+                                    <div class="client-content">
+                                        <p>لقد بدأت العمل لدي اللجنة السعودية للكوراش وأن سعيد جدا بالعمل مهم أتمنى أن  نساهم في نهضة الرياية المحلية ز</p>
+                                    </div>
+                                    <div class="client-footer">
+                                        <div class="client-footer-left">
+                                            <h4 class="title"><a href="#0">الكابتن طلال </a></h4>
+                                            <span class="sub-title">مدرب تكتيك</span>
+                                        </div>
+                                        <div class="client-footer-right">
+                                            <span class="ratings">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star active"></i>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-4 col-lg-4 col-md-6 mb-30">
+                    <div class="client-right-thumb" data-aos="fade-left" data-aos-duration="1200">
+                        <img src="assets/images/logo-2.png" alt="client">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!--~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    End Client
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-->
+
+
+<!--~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    Start Plan
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-->
+<!-- <section class="plan-section pt-120">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-xl-6 col-lg-8 text-center">
+                <div class="section-header" data-aos="fade-up" data-aos-duration="1200">
+                    <h2 class="section-title">OUR <span>MEMBERSHIP</span> PLAN</h2>
+                    <p>Fight School has specialized in martial arts since 1986 and has one of the most innovative programs in the nation.</p>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xl-12">
+            <nav class="plan-tab" data-aos="fade-up" data-aos-duration="1200">
+                <span class="monthly_tab_title">Monthly</span>
+                <span class="plan-tab-switcher"></span>
+                <span class="annual_tab_title">Yearly</span>
+            </nav>
+            </div>
+        </div>
+        <div class="plan-area change-subs-duration">
+            <div class="row justify-content-center mb-30-none">
+                <div class="col-xl-4 col-lg-4 col-md-6 col-sm-8 mb-30">
+                    <div class="plan-item" data-aos="zoom-in" data-aos-duration="1200">
+                        <div class="plan-content">
+                            <div class="plan-header">
+                                <div class="plan-badge-area">
+                                    <span class="plan-badge red">Basic</span>
+                                </div>
+                                <p>Access to all classes & membership</p>
+                            </div>
+                            <div class="plan-price-area">
+                                <h2 class="price-title"><sup>$</sup>39<sub>/month</sub></h2>
+                            </div>
+                            <ul class="plan-list">
+                                <li>Fifo – Fly In / Fly Out</li>
+                                <li>No Contract</li>
+                                <li>Shirt & Pants</li>
+                            </ul>
+                        </div>
+                        <div class="plan-footer">
+                            <a href="#0">
+                                <h3 class="title">GO BASIC</h3>
+                                <div class="plan-btn"><i class="fas fa-angle-right"></i></div>
+                            </a>
+                        </div>
+                        <div class="plan-overlay">
+                            <img src="assets/images/element/element-25.png" alt="element">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-4 col-lg-4 col-md-6 col-sm-8 mb-30">
+                    <div class="plan-item active" data-aos="zoom-in" data-aos-duration="1200">
+                        <span class="plan-badge-top">POPULAR</span>
+                        <div class="plan-content">
+                            <div class="plan-header">
+                                <div class="plan-badge-area">
+                                    <span class="plan-badge red">Pro</span>
+                                </div>
+                                <p>Access to all classes & membership</p>
+                            </div>
+                            <div class="plan-price-area">
+                                <h2 class="price-title"><sup>$</sup>49<sub>/month</sub></h2>
+                            </div>
+                            <ul class="plan-list">
+                                <li>Membership</li>
+                                <li>Unlimited Training</li>
+                                <li>Access to all classes</li>
+                            </ul>
+                        </div>
+                        <div class="plan-footer">
+                            <a href="#0">
+                                <h3 class="title">GO PRO</h3>
+                                <div class="plan-btn"><i class="fas fa-angle-right"></i></div>
+                            </a>
+                        </div>
+                        <div class="plan-overlay">
+                            <img src="assets/images/element/element-25.png" alt="element">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-4 col-lg-4 col-md-6 col-sm-8 mb-30">
+                    <div class="plan-item" data-aos="zoom-in" data-aos-duration="1200">
+                        <div class="plan-content">
+                            <div class="plan-header">
+                                <div class="plan-badge-area">
+                                    <span class="plan-badge red">Elite</span>
+                                </div>
+                                <p>Access to all classes & membership</p>
+                            </div>
+                            <div class="plan-price-area">
+                                <h2 class="price-title"><sup>$</sup>59<sub>/month</sub></h2>
+                            </div>
+                            <ul class="plan-list">
+                                <li>Fifo – Fly In / Fly Out</li>
+                                <li>Train 24 hrs/day</li>
+                                <li>Glovers & Fightgear</li>
+                            </ul>
+                        </div>
+                        <div class="plan-footer">
+                            <a href="#0">
+                                <h3 class="title">GO ELITE</h3>
+                                <div class="plan-btn"><i class="fas fa-angle-right"></i></div>
+                            </a>
+                        </div>
+                        <div class="plan-overlay">
+                            <img src="assets/images/element/element-25.png" alt="element">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="plan-area">
+            <div class="row justify-content-center mb-30-none">
+                <div class="col-xl-4 col-lg-4 col-md-6 col-sm-8 mb-30">
+                    <div class="plan-item" data-aos="zoom-in" data-aos-duration="1200">
+                        <div class="plan-content">
+                            <div class="plan-header">
+                                <div class="plan-badge-area">
+                                    <span class="plan-badge red">Basic</span>
+                                </div>
+                                <p>Access to all classes & membership</p>
+                            </div>
+                            <div class="plan-price-area">
+                                <h2 class="price-title"><sup>$</sup>49<sub>/Year</sub></h2>
+                            </div>
+                            <ul class="plan-list">
+                                <li>Fifo – Fly In / Fly Out</li>
+                                <li>No Contract</li>
+                                <li>Shirt & Pants</li>
+                            </ul>
+                        </div>
+                        <div class="plan-footer">
+                            <a href="#0">
+                                <h3 class="title">GO BASIC</h3>
+                                <div class="plan-btn"><i class="fas fa-angle-right"></i></div>
+                            </a>
+                        </div>
+                        <div class="plan-overlay">
+                            <img src="assets/images/element/element-25.png" alt="element">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-4 col-lg-4 col-md-6 col-sm-8 mb-30">
+                    <div class="plan-item active" data-aos="zoom-in" data-aos-duration="1200">
+                        <span class="plan-badge-top">POPULAR</span>
+                        <div class="plan-content">
+                            <div class="plan-header">
+                                <div class="plan-badge-area">
+                                    <span class="plan-badge red">Pro</span>
+                                </div>
+                                <p>Access to all classes & membership</p>
+                            </div>
+                            <div class="plan-price-area">
+                                <h2 class="price-title"><sup>$</sup>59<sub>/year</sub></h2>
+                            </div>
+                            <ul class="plan-list">
+                                <li>Membership</li>
+                                <li>Unlimited Training</li>
+                                <li>Access to all classes</li>
+                            </ul>
+                        </div>
+                        <div class="plan-footer">
+                            <a href="#0">
+                                <h3 class="title">GO PRO</h3>
+                                <div class="plan-btn"><i class="fas fa-angle-right"></i></div>
+                            </a>
+                        </div>
+                        <div class="plan-overlay">
+                            <img src="assets/images/element/element-25.png" alt="element">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-4 col-lg-4 col-md-6 col-sm-8 mb-30">
+                    <div class="plan-item" data-aos="zoom-in" data-aos-duration="1200">
+                        <div class="plan-content">
+                            <div class="plan-header">
+                                <div class="plan-badge-area">
+                                    <span class="plan-badge red">Elite</span>
+                                </div>
+                                <p>Access to all classes & membership</p>
+                            </div>
+                            <div class="plan-price-area">
+                                <h2 class="price-title"><sup>$</sup>79<sub>/year</sub></h2>
+                            </div>
+                            <ul class="plan-list">
+                                <li>Fifo – Fly In / Fly Out</li>
+                                <li>Train 24 hrs/day</li>
+                                <li>Glovers & Fightgear</li>
+                            </ul>
+                        </div>
+                        <div class="plan-footer">
+                            <a href="#0">
+                                <h3 class="title">GO ELITE</h3>
+                                <div class="plan-btn"><i class="fas fa-angle-right"></i></div>
+                            </a>
+                        </div>
+                        <div class="plan-overlay">
+                            <img src="assets/images/element/element-25.png" alt="element">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section> -->
+<!--~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    End Plan
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-->
+
+
+<!--~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    Start Tutorial
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-->
+<section id="7" class="tutorial-section ptb-120">
+    <div class="container-fluid p-0">
+        <div class="row justify-content-center">
+            <div class="col-xl-4 col-lg-8 col-md-6 text-center">
+                <div class="section-header">
+                    <h2 class="section-title">أهم الأحداث وآخر <span>الأخبار</span></h2>
+                    <p>تابع معنا جميع أخبار اللجنة المشاركات المحلية والدولية والنشاطات الفعاليات المتنوعة </p>
+                </div>
+            </div>
+        </div>
+        <div class="row mb-30-none">
+            <div class="col-xl-12">
+                <div class="tutorial-slider">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                            <div class="tutorial-item">
+                                <div class="tutorial-thumb">
+                                    <img src="assets/images/tutorial/tutorial-1.png" alt="tutorial">
+                                    <div class="tutorial-overlay">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="tutorial-item">
+                                <div class="tutorial-thumb">
+                                    <img src="assets/images/tutorial/tutorial-2.png" alt="tutorial">
+                                    <div class="tutorial-overlay">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="tutorial-item">
+                                <div class="tutorial-thumb">
+                                    <img src="assets/images/tutorial/tutorial-3.png" alt="tutorial">
+                                    <div class="tutorial-overlay">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="tutorial-item">
+                                <div class="tutorial-thumb">
+                                    <img src="assets/images/tutorial/tutorial-4.png" alt="tutorial">
+                                    <div class="tutorial-overlay">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="custom-pagination"></div>
+                    <div class="slider-nav-area">
+                        <div class="slider-prev">
+                            <i class="fas fa-chevron-left"></i>
+                        </div>
+                        <div class="slider-next">
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!--~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    End Tutorial
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-->
+
+
+<!--~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    Start Subscribe
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-->
+<section id="8" class="subscribe-section ptb-120">
+    <div class="container">
+        <div class="subscribe-area">
+            <div class="subscribe-element">
+                <img src="assets/images/element/element-22.png" alt="element">
+            </div>
+            <div class="row justify-content-center">
+                <!-- <div class="col-xl-6 col-lg-6">
+                    <div class="subscribe-thumb" data-aos="fade-up" data-aos-duration="1200">
+                        <img src="assets/images/element/element-23.png" alt="element">
+                    </div>
+                </div> -->
+                <div class="col-xl-6 col-lg-6">
+                    <div class="subscribe-content" data-aos="fade-left" data-aos-duration="1200">
+                        <div class="section-header white">
+                            <h2 class="section-title">سجل معنا الآن</h2>
+                            <p>سجل معنا للإشتراك في النشرة الأخبارية عبر البريد الإلكتروني</p>
+                        </div>
+                        <form class="subscribe-form">
+                            <label class="subscribe-icon"><i class="las la-envelope"></i></label>
+                            <input type="text" class="form--control" placeholder="البريد الإلكتروني">
+                            <button type="submit" class="btn--base">سجل الآن</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!--~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    End Subscribe
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-->
+
+
+<!--~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    Start Blog
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-->
+<!-- <section class="blog-section blog-section-two ptb-120">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-xl-7 text-center">
+                <div class="section-header" data-aos="fade-up" data-aos-duration="1200">
+                    <h2 class="section-title">LATEST <span>NEWS</span> FORM SWORD</h2>
+                    <p>Fight School has specialized in martial arts since 1986 and has one of the most innovative programs in the nation.</p>
+                </div>
+            </div>
+        </div>
+        <div class="blog-area">
+            <div class="row justify-content-center mb-30-none">
+                <div class="col-xl-4 col-lg-4 col-md-6 col-sm-6 mb-30">
+                    <div class="blog-item" data-aos="zoom-in" data-aos-duration="1200">
+                        <div class="blog-thumb">
+                            <img src="assets/images/blog/blog-4.png" alt="blog">
+                            <div class="blog-date">
+                                <span>Feb 10, 2024</span>
+                            </div>
+                        </div>
+                        <div class="blog-content">
+                            <div class="blog-post-meta">
+                                <span class="user">By : Sword Joy</span>
+                                <span class="category"><a href="blog.html">Karate</a></span>
+                            </div>
+                            <h3 class="title"><a href="blog-details.html">THE UPCOMING WBC CHAMPION SHIPS 2024 IN FEB</a></h3>
+                            <p>Fight School has specialized in martial arts since 1986 and has one of the most innovative programs in the nation.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-4 col-lg-4 col-md-6 col-sm-6 mb-30">
+                    <div class="blog-item" data-aos="zoom-in" data-aos-duration="1200">
+                        <div class="blog-thumb">
+                            <img src="assets/images/blog/blog-5.png" alt="blog">
+                            <div class="blog-date">
+                                <span>Feb 10, 2024</span>
+                            </div>
+                        </div>
+                        <div class="blog-content">
+                            <div class="blog-post-meta">
+                                <span class="user">By : Sword Joy</span>
+                                <span class="category"><a href="blog.html">Trendy</a></span>
+                            </div>
+                            <h3 class="title"><a href="blog-details.html">THE BEST BOXERS IN THEIR WEIGH TARGET CATEGORIES</a></h3>
+                            <p>Fight School has specialized in martial arts since 1986 and has one of the most innovative programs in the nation.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-4 col-lg-4 col-md-6 col-sm-6 mb-30">
+                    <div class="blog-item" data-aos="zoom-in" data-aos-duration="1200">
+                        <div class="blog-thumb">
+                            <img src="assets/images/blog/blog-6.png" alt="blog">
+                            <div class="blog-date">
+                                <span>Feb 10, 2024</span>
+                            </div>
+                        </div>
+                        <div class="blog-content">
+                            <div class="blog-post-meta">
+                                <span class="user">By : Sword Joy</span>
+                                <span class="category"><a href="blog.html">Boxing</a></span>
+                            </div>
+                            <h3 class="title"><a href="blog-details.html">EFFECTIVE STRATEGIES AND TIPS FROM THE BEST</a></h3>
+                            <p>Fight School has specialized in martial arts since 1986 and has one of the most innovative programs in the nation.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section> -->
+<!--~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    End Blog
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-->
+
+
+<!--~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    Start Footer
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-->
+<footer id="9" class="footer-section footer-section-two pt-120">
+    <div class="footer-bg">
+        <img src="assets/images/bg/bg-4.png" alt="bg">
+    </div>
+    <div class="container">
+        <div class="row mb-30-none">
+            <div class="col-xl-3 col-lg-3 col-md-6 mb-30">
+                <div class="footer-widget text-center text-md-right text-lg-center">
+                    <div class="footer-logo">
+                        <a class="site-logo site-title" href="index.html"><img src="assets/images/logo-2.png" alt="site-logo"></a>
+                    </div>
+                    <ul class="footer-social">
+                        <li><a href="https://facebook.com/saudi_kurash" target="_blank"><i class="fab fa-facebook-f"></i></a></li>
+                        <li><a href="https://x.com/saudi_kurash" target="_blank"><i class="fab fa-x-twitter"></i></a></li>
+                        <li><a href="https://instagram.com/saudi_kurash" target="_blank"><i class="fab fa-instagram"></i></a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-xl-3 col-lg-3 col-md-6 mb-30">
+                <div class="footer-widget">
+                    <h4 class="title">عن اللجنة</h4>
+                    <p class="mt-4">تعتبر اللجنة السعودية للكوراش من أفضل مدراس الرياضة في المملكة العربية السعودية والشرق الأوسط في تعليم رياضة الكوراش وفنونها القتالية المتنوعة وهي واحدة من أهم الرياضات المنتشرة في وقتنا الحالي </p>
+                </div>
+            </div>
+            <div class="col-xl-4 col-lg-3 col-md-6 mb-30">
+                <div class="footer-widget">
+                    <h4 class="title">الموقع والتواصل</h4>
+                    <ul class="footer-list">
+                        <li class="text-right"><a href="http://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3709.8562104243883!2d39.131885!3d21.591535099999994!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x15c3dbe70dc9c561%3A0x4b762558a24dffe!2zTW91bWluYWggU3F1YXJlIHwg2YXYpNmF2YbZhyDYs9mD2YjZitix!5e0!3m2!1sen!2ssa!4v1710430984257!5m2!1sen!2ssa"><span>الموقع :</span>الممكلة العربية السعودية - الرياض - الشارع الرئيسي</a></li>
+                        <li class="text-right"><a href="mailto:info@saudikurash.sa"><span>البريد الإلكتروني :</span>info@saudikurash.sa</a></li>
+                        <li class="text-right"><a href="tel:+"><span>هاتف :</span> +1 (800)-123-4567</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-xl-2 col-lg-2 col-md-6 mb-30">
+                <div class="footer-widget">
+                    <h4 class="title">المعرض</h4>
+                    <div class="footer-gallery-area">
+                        <div class="footer-gallery-wrapper">
+                            <div class="footer-gallery-thumb">
+                                <img src="assets/images/gallery/gallery-small-1.jpg" alt="gallery">
+                                <div class="footer-gallery-overlay">
+                                </div>
+                            </div>
+                            <div class="footer-gallery-thumb">
+                                <img src="assets/images/gallery/gallery-small-2.jpg" alt="gallery">
+                                <div class="footer-gallery-overlay">
+                                </div>
+                            </div>
+                            <div class="footer-gallery-thumb">
+                                <img src="assets/images/gallery/gallery-small-3.jpg" alt="gallery">
+                                <div class="footer-gallery-overlay">
+                                </div>
+                            </div>
+                            <div class="footer-gallery-thumb">
+                                <img src="assets/images/gallery/gallery-small-4.jpg" alt="gallery">
+                                <div class="footer-gallery-overlay">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="copyright-wrapper">
+        <div class="row justify-content-center">
+            <div class="col-xl-12 text-center">
+                <div class="copyright-area">
+                    <p>جميع الحقوق محفوظة لصالح اللجنة السعودية للكوراش</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+<!--~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    End Footer
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-->
+
+
+
+
+<!-- jquery -->
+<script src="assets/js/jquery.js"></script>
+<!-- bootstrap js -->
+<script src="assets/js/bootstrap.min.js"></script>
+<!-- swipper js -->
+<script src="assets/js/swiper.min.js"></script>
+<!-- lightcase js-->
+<script src="assets/js/lightcase.js"></script>
+<!-- odometer js -->
+<script src="assets/js/odometer.min.js"></script>
+<!-- viewport js -->
+<script src="assets/js/viewport.jquery.js"></script>
+<!-- progress js -->
+<script src="assets/js/circle-progress.min.js"></script>
+<!-- aos js file -->
+<script src="assets/js/aos.js"></script>
+<!-- nice select js -->
+<script src="assets/js/jquery.nice-select.js"></script>
+<!-- paroller js -->
+<script src="assets/js/jquery.paroller.min.js"></script>
+<!-- flipclock js -->
+<script src="assets/js/flipclock.min.js"></script>
+<!-- countdown js -->
+<script src="assets/js/jquery.countdown.min.js"></script>
+<!-- easypiechart js -->
+<script src="assets/js/jquery.easypiechart.js"></script>
+<!-- isotope js -->
+<script src="assets/js/isotope.pkgd.min.js"></script>
+<!-- preloader js -->
+<script src="assets/js/preloader.js"></script>
+<!-- main -->
+<script src="assets/js/main.js"></script>
+
+
 </body>
 </html>
